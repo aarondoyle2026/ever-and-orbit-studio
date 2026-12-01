@@ -1,5 +1,6 @@
 (function(global){
  'use strict';
+ const paperTools=typeof module==='object'&&module.exports?require('./paper.js'):global.EverOrbitPaper;
  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
  function wrap(value,width=38){
   const lines=[];
@@ -37,7 +38,7 @@
   const largeCard=format==='folded-a4',paperSize=largeCard?'A3':'A4';
   const lines=wrap(options.insideMessage||'',38);
   if(lines.length>18)throw new Error('Shorten the inside message to 18 lines so it fits the card.');
-  const paper=black?'#080808':'#fff',fold=black?'#66615b':'#bcb3bb';
+  const paper=black?'#080808':paperTools.colorForSvg(svg),fold=black?'#66615b':'#bcb3bb';
   const outside=pageStart(options.title||'Your folded card','Outside sheet. Back on the left, front on the right. Fold on the vertical centre.',paper)+
    `<path d="M600 10v14M600 824v14" stroke="${fold}" stroke-width="1"/>`+
    `<text x="300" y="424" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="${black?ink:'#735f77'}">made especially for you</text><text x="300" y="458" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" letter-spacing="2" fill="${black?ink:'#8f7c92'}">EVER &amp; ORBIT</text>`+

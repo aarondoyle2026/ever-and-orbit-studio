@@ -5,16 +5,11 @@
   else root.EverOrbitPDF = factory(root, null, null);
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (root, nodeRequire, nodeDir) {
   'use strict';
-  const MM = 72 / 25.4;
+  const paper = nodeRequire ? nodeRequire('./paper.js') : root.EverOrbitPaper;
+  if (!paper) throw new Error('The paper layout tools could not load. Reload the page.');
   const scriptURL = root && root.document.currentScript && root.document.currentScript.src;
   const baseURL = root ? new URL('.', scriptURL || root.document.baseURI) : null;
-  const FORMATS = Object.freeze({
-    a4: Object.freeze({ widthMm: 210, heightMm: 297, marginMm: 12 }),
-    '5x7': Object.freeze({ widthMm: 127, heightMm: 177.8, marginMm: 5 }),
-    'a4-landscape': Object.freeze({ widthMm: 297, heightMm: 210, marginMm: 12 }),
-    'a3-landscape': Object.freeze({ widthMm: 420, heightMm: 297, marginMm: 0 }),
-    'a5-card': Object.freeze({ widthMm: 297, heightMm: 210, marginMm: 0 })
-  });
+  const FORMATS = paper.formats;
   const fontCache = new Map();
   let libraries;
 
@@ -43,21 +38,8 @@
     return libraries;
   }
 
-  function pageLayout(options) {
-    const format = options.format || 'a4';
-    const preset = FORMATS[format];
-    if (!preset) throw new Error('Choose A4, 5 × 7 inches or an A4/A3 landscape card sheet.');
-    const marginMm = options.marginMm === undefined ? preset.marginMm : Number(options.marginMm);
-    if (!Number.isFinite(marginMm) || marginMm < 0 || marginMm * 2 >= Math.min(preset.widthMm, preset.heightMm)) throw new Error('The PDF margin must leave space for the design.');
-    const width = preset.widthMm * MM, height = preset.heightMm * MM, margin = marginMm * MM;
-    return { width, height, margin, contentWidth: width - 2 * margin, contentHeight: height - 2 * margin };
-  }
-
-  function contain(sourceWidth, sourceHeight, page) {
-    const scale = Math.min(page.contentWidth / sourceWidth, page.contentHeight / sourceHeight);
-    const width = sourceWidth * scale, height = sourceHeight * scale;
-    return { width, height, x: (page.width - width) / 2, y: (page.height - height) / 2 };
-  }
+  const pageLayout = paper.pageLayout;
+  const contain = paper.contain;
 
   function sourceString(svg) {
     if (svg && typeof svg === 'object' && svg.outerHTML) svg = svg.outerHTML;
@@ -149,7 +131,7 @@
     const { PDFDocument, SVGtoPDF } = await loadLibraries();
     const doc = new PDFDocument({ autoFirstPage: false, margin: 0, compress: true, info: {
       Title: String(options.title || 'Ever & Orbit — your personal design').slice(0, 200),
-      Author: 'Ever & Orbit', Creator: 'Ever & Orbit digital gift studio', Subject: 'Print at actual size / 100%. Artwork is fitted without cropping.'
+      Author: 'Ever & Orbit', Creator: 'Ever & Orbit digital gift studio', Subject: 'Print at actual size / 100%. Artwork is fitted without cropping; its paper colour extends to every page edge.'
     } });
     const chunks = [];
     const complete = new Promise((resolve, reject) => {
@@ -166,6 +148,8 @@
         let image = item.image;
         if (item.svg && /\bfilter\s*=/i.test(item.svg)) image = await rasterSvg(item.svg, item, box);
         doc.addPage({ size: [page.width, page.height], margin: 0 });
+        const background = item.svg ? paper.colorForSvg(item.svg) : paper.solidColor(options.backgroundColor) || '#ffffff';
+        doc.save().fillColor(background).rect(0, 0, page.width, page.height).fill().restore();
         // Explicitly clip to the calculated artwork box so a stray SVG element
         // cannot spill into the print margin or the other panel of a card.
         doc.save().rect(box.x, box.y, box.width, box.height).clip();
