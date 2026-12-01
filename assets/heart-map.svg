@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Heart map layout preview with original abstract streets">
+  <title>Our place in the world — heart map layout preview</title>
+  <desc>This layout preview uses original abstract street lines, not the street map of a real city. Choose coordinates and load actual OpenStreetMap streets in the editor.</desc>
+  <defs><clipPath id="preview-heart"><path d="M300 562C264 527 64 398 64 264C64 154 192 124 250 176L300 222L350 176C408 124 536 154 536 264C536 398 336 527 300 562Z"/></clipPath></defs>
+  <rect width="600" height="800" fill="#fbf7ee"/>
+  <rect x="25" y="25" width="550" height="750" fill="none" stroke="#bda783" stroke-width=".65"/>
+  <rect x="31" y="31" width="538" height="738" fill="none" stroke="#bda783" stroke-width=".35" opacity=".5"/>
+  <g fill="none" stroke="#bda783" stroke-width=".65"><path d="M276 55H290M310 55H324M278 590H291M309 590H322"/><path d="M300 51L303 55L300 59L297 55ZM300 587L302.5 590L300 593L297.5 590Z"/></g>
+  <text x="300" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#756b64">LAYOUT PREVIEW</text>
+  <text x="300" y="119" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="32" fill="#302b2a">Our place in the world</text>
+  <g clip-path="url(#preview-heart)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="50" y="140" width="500" height="440" fill="#f0eee7" stroke="none"/>
+    <path d="M-20 411C62 382 125 435 184 416S248 354 307 375S389 428 443 397S530 353 620 381" stroke="#8cb5c7" stroke-width="11"/>
+    <g stroke="#b1b4b1" stroke-width="1.1">
+      <path d="M60 181L555 322M45 208L551 349M32 237L538 378M21 269L527 410M16 301L510 439M25 336L492 466M55 376L465 491M93 419L436 515M121 455L399 533"/>
+      <path d="M122 122L9 547M156 125L43 550M192 128L79 553M228 131L115 556M264 134L151 559M300 137L187 562M336 140L223 565M372 143L259 568M408 146L295 571M444 149L331 574M480 152L367 577M516 155L403 580M552 158L439 583"/>
+    </g>
+    <g stroke="#8c9090" stroke-width="2.7">
+      <path d="M14 348L565 198M115 134L391 577M47 475L602 301M30 237L538 378M263 123L149 563M480 147L367 578"/>
+      <path d="M67 302C148 264 214 278 275 318S395 375 533 347"/>
+    </g>
+    <circle cx="300" cy="346" r="14" fill="#fbf7ee" stroke="none" opacity=".94"/>
+    <path d="M300 353C297 350 289 345 291 340C293 335 298 336 300 340C302 336 307 335 309 340C311 345 303 350 300 353Z" fill="#bc3f43" stroke="#fbf7ee" stroke-width="1.6"/>
+  </g>
+  <path d="M300 562C264 527 64 398 64 264C64 154 192 124 250 176L300 222L350 176C408 124 536 154 536 264C536 398 336 527 300 562Z" fill="none" stroke="#bda783" stroke-width="1"/>
+  <text x="300" y="627" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#302b2a">Emma &amp; Alex</text>
+  <text x="300" y="658" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#756b64">Your meaningful place</text>
+  <text x="300" y="687" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.1" fill="#756b64">A DATE WORTH REMEMBERING</text>
+  <text x="300" y="719" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="#756b64">Choose a location to load its real streets</text>
+  <text x="300" y="750" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#756b64">Original abstract streets · layout preview</text>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "encoder": {
+    "name": "qrcode-generator",
+    "repository": "https://github.com/kazuhikoarase/qrcode-generator",
+    "commit": "83b7e8fe3fddd3b0368dbafd6ce56995bd25e3c8",
+    "path": "js/dist/qrcode.js",
+    "license": "MIT",
+    "local": "qrcode-generator.js",
+    "bundledInto": "../qr-code.js",
+    "notes": "The original encoder is embedded verbatim inside an isolated closure; the browser needs only qr-code.js. Automatic version; byte mode; error correction Q; four-module quiet zone."
+  },
+  "decoder": {
+    "name": "jsQR",
+    "repository": "https://github.com/cozmo/jsQR",
+    "commit": "8e6a036beafa7053dd44b1b76ac578d22b1b3311",
+    "path": "dist/jsQR.js",
+    "license": "Apache-2.0",
+    "local": "../../tests/vendor/jsQR.js",
+    "notes": "Independent decoder used only for scanability tests, not loaded on the website."
+  }
+}
+

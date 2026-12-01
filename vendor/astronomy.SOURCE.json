@@ -1,0 +1,9 @@
+{
+  "name": "Astronomy Engine",
+  "version": "2.1.19",
+  "source": "https://github.com/cosinekitty/astronomy/blob/master/source/js/astronomy.browser.min.js",
+  "sourceSha": "fc5ab5c406c6fd64bdd537772e4cc7c8d438275b",
+  "license": "MIT",
+  "retrieved": "2026-11-04",
+  "notes": "Vendored unmodified source/js/astronomy.browser.min.js. Full license is embedded in library header."
+}

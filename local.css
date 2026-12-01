@@ -1,0 +1,86 @@
+/* Fonts included with this copy; the local studio makes no font-service requests. */
+@font-face {
+  font-family: 'Ever Orbit Local Sans';
+  src: url('vendor/fonts/LiberationSans-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ever Orbit Local Sans';
+  src: url('vendor/fonts/LiberationSans-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ever Orbit Local Sans';
+  src: url('vendor/fonts/LiberationSans-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ever Orbit Local Sans';
+  src: url('vendor/fonts/LiberationSans-BoldItalic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ever Orbit Local Serif';
+  src: url('vendor/fonts/LiberationSerif-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ever Orbit Local Serif';
+  src: url('vendor/fonts/LiberationSerif-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ever Orbit Local Serif';
+  src: url('vendor/fonts/LiberationSerif-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ever Orbit Local Serif';
+  src: url('vendor/fonts/LiberationSerif-BoldItalic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --sans: 'Ever Orbit Local Sans', Arial, sans-serif;
+  --serif: 'Ever Orbit Local Serif', Georgia, serif;
+}
+.local-studio-note {
+  max-width: 1440px;
+  margin: 16px auto;
+  padding: 12px 5%;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.local-studio-note summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.local-studio-note p {
+  max-width: 850px;
+  margin: 10px 0 0;
+}
+.local-studio-note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media print {
+  .local-studio-note { display: none; }
+}
+

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ever &amp; Orbit — GitHub copy setup</title>
+  <style>body{max-width:760px;margin:40px auto;padding:0 22px;background:#fbf8f2;color:#35283f;font:17px/1.65 system-ui,sans-serif}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:38px}h2{font-size:25px;margin-top:32px}a{color:inherit;text-underline-offset:3px}li{margin:12px 0}code{font-size:.92em;background:#eee7dd;padding:2px 6px;border-radius:4px}.note{border-left:3px solid #b99c6b;padding-left:17px}small{font-size:14px}</style>
+</head>
+<body>
+  <h1>Your separate GitHub copy</h1>
+  <p>This setup publishes a separate copy of the gift studio. Your current Ever &amp; Orbit website and its private repository stay unchanged.</p>
+  <h2>Publish from a Windows computer</h2>
+  <ol>
+    <li>Download the prepared ZIP and choose <strong>Extract All</strong>.</li>
+    <li>Sign in at <a href="https://github.com/new?name=ever-and-orbit-studio&amp;visibility=public">GitHub → New repository</a>. Create a <strong>new public repository</strong> named <code>ever-and-orbit-studio</code> for this copy. Keep the existing <code>ever-and-orbit</code> repository as it is. The new public repository will contain only the website files people can load in a browser.</li>
+    <li>Open the new repository and choose <strong>Add file → Upload files</strong>. Upload the prepared website contents, including <code>index.html</code>, the scripts, and the complete <code>assets</code> and <code>vendor</code> folders. Put <code>index.html</code> at the repository’s top level, rather than inside an extra ZIP or parent folder. Select <strong>Commit changes</strong>.</li>
+    <li>Open the new repository’s <strong>Settings → Pages</strong>. Under <strong>Build and deployment</strong>, choose <strong>Deploy from a branch</strong>, branch <strong>main</strong>, folder <strong>/(root)</strong>, then <strong>Save</strong>.</li>
+    <li>Wait until GitHub Pages says the site is published. Use its <strong>Visit site</strong> link. The published address uses <code>github.io</code>.</li>
+  </ol>
+  <h2>What works here</h2>
+  <p>The design editors, uploaded photos, local waveforms, calculated star and planet maps, and PDF/PNG downloads run in the browser. City searches and real street maps need access to their internet providers. Song and recording QR codes open the permanent public HTTPS link supplied in the editor.</p>
+  <p>This static copy does not host new recording uploads. Keep the linked recording available at its original host so the printed QR continues to work.</p>
+  <p class="note">GitHub Pages is reached through <code>github.io</code>, which your workplace may treat differently from <code>github.com</code>. A successful upload does not guarantee that the work computer will allow the published page. Test the final address there; company certificate or application restrictions still need the workplace’s administrator.</p>
+  <p><small>This setup guide is for you. It does not need to be uploaded with the website.</small></p>
+</body>
+</html>

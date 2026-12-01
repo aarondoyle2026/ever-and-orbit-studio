@@ -1,0 +1,46 @@
+{
+  "pdfkit": {
+    "upstream": "https://github.com/foliojs/pdfkit",
+    "upstreamVersion": "0.20.2",
+    "browserSource": "https://github.com/foliojs/pdfkit/blob/b902eefb6e183ecadb8744f5877274f277a862e1/examples/browserify/bundle.js",
+    "sourceBlobSha": "0f0553433112d1feb64b022cbc0302154ba6d4ec",
+    "license": "MIT",
+    "localChanges": [
+      "Removed unused demo and browser code editor modules; retained transitive PDFKit dependencies",
+      "Added UMD browser PDFDocument export and native Node require fallback for validation",
+      "PNG inflate uses synchronous fflate.unzlibSync instead of a blob Worker; exact pixel data preserved"
+    ],
+    "sha256": "c0a8192585e804c61c9ac59b57e1d1897d618bb497d984167e57d859fe499ea7"
+  },
+  "svgToPdfkit": {
+    "upstream": "https://github.com/alafr/SVG-to-PDFKit",
+    "version": "0.1.8",
+    "sourceBlobSha": "c9b3851a932aa6cf1c62dfb24aec2ded556396c8",
+    "license": "MIT",
+    "localChanges": [
+      "CRLF normalized to LF only"
+    ],
+    "sha256": "c5c2b4e9551f274c33dca5fbb57e6443f050be01a663c60638d1257830b422dc"
+  },
+  "fonts": {
+    "family": [
+      "Liberation Sans",
+      "Liberation Serif"
+    ],
+    "package": "Debian fonts-liberation 1:2.1.5-3",
+    "source": "https://github.com/liberationfonts/liberation-fonts",
+    "license": "SIL Open Font License 1.1",
+    "localChanges": [],
+    "files": {
+      "LiberationSans-Bold.ttf": "1b5f2da6f4cadce4c05b9ecebe3a6fcd374eb95ae443605e799f4c3287978939",
+      "LiberationSans-BoldItalic.ttf": "352e9dc2be89f210dbd3c0fd5dfaf97135de70e0beb5f22378601861462493a7",
+      "LiberationSans-Italic.ttf": "93ff5260834141b6f9d8f2b846d427f3a5dc492dbdce8ebdad406e38a38f34bb",
+      "LiberationSans-Regular.ttf": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+      "LiberationSerif-Bold.ttf": "443a4dbd694b6e4689925947b456e0532e10b19c90fa32eb39ea6c2cd9db9ebd",
+      "LiberationSerif-BoldItalic.ttf": "4b2635d2ec4d992373dcae577c742a98ecfd841ffc1b8a103b5f10db163dbc7a",
+      "LiberationSerif-Italic.ttf": "de18fe26337e03241952dca46398d5b66f3c5738d080bfd284f66e67b926f597",
+      "LiberationSerif-Regular.ttf": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4"
+    }
+  },
+  "runtime": "All PDF libraries, embedded fonts and rendering run locally in the browser. Only same-origin script/font requests. No remote services or credentials."
+}
